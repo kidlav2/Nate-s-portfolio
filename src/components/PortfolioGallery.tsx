@@ -1,35 +1,74 @@
 import { useMemo, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
-import { ChevronLeft, ChevronRight, X } from "lucide-react";
-import { type GalleryCategory, filterGalleryImages, galleryImages } from "@/lib/gallery";
+import { X } from "lucide-react";
+import { type GalleryProject, type ProjectCategory, filterGalleryProjects, galleryProjects } from "@/lib/gallery";
 import { cn } from "@/lib/utils";
 
-const categories: GalleryCategory[] = ["All", "Cars", "Motorcycles"];
+const categories: ProjectCategory[] = ["All", "Car", "Moto"];
+
+const albumImageVariants = {
+  hidden: { opacity: 0, y: 20 },
+  visible: (index: number) => ({ opacity: 1, y: 0, transition: { duration: 0.36, delay: index * 0.05 } }),
+};
+
+function ProjectView({ project, onClose }: { project: GalleryProject; onClose: () => void }) {
+  return (
+    <motion.div
+      className="fixed inset-0 z-50 overflow-y-auto bg-background"
+      initial={{ opacity: 0 }}
+      animate={{ opacity: 1 }}
+      exit={{ opacity: 0 }}
+    >
+      <div className="sticky top-0 z-10 border-b border-border bg-background/95 px-4 py-4 backdrop-blur-xl md:px-8">
+        <div className="mx-auto flex max-w-7xl items-start justify-between gap-4">
+          <div>
+            <p className="font-mono text-[0.65rem] uppercase tracking-[0.18em] text-accent">{project.category} / {project.location}</p>
+            <h3 className="mt-2 font-display text-2xl font-black uppercase leading-none md:text-5xl">{project.title}</h3>
+            <p className="mt-2 font-mono text-xs uppercase tracking-[0.14em] text-muted-foreground">{project.spec} / {project.images.length} frames</p>
+          </div>
+          <button aria-label="Close project" onClick={onClose} className="grid size-11 shrink-0 place-items-center border border-border bg-secondary text-foreground transition-colors hover:border-accent hover:text-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">
+            <X className="size-5" />
+          </button>
+        </div>
+      </div>
+
+      <div className="mx-auto grid max-w-7xl gap-3 px-4 py-4 md:grid-cols-2 md:px-8 md:py-8">
+        {project.images.map((image, index) => (
+          <motion.figure
+            key={image.id}
+            custom={index}
+            variants={albumImageVariants}
+            initial="hidden"
+            animate="visible"
+            className="bg-card"
+          >
+            <img src={image.imageUrl} alt={image.alt} className="aspect-[4/5] w-full object-cover grayscale md:aspect-[3/4]" loading={index === 0 ? "eager" : "lazy"} sizes="(min-width: 768px) 50vw, 100vw" />
+            <figcaption className="px-3 py-3 font-mono text-[0.68rem] uppercase tracking-[0.14em] text-muted-foreground">
+              {String(index + 1).padStart(2, "0")} / {image.spec}
+            </figcaption>
+          </motion.figure>
+        ))}
+      </div>
+    </motion.div>
+  );
+}
 
 export function PortfolioGallery() {
-  const [activeCategory, setActiveCategory] = useState<GalleryCategory>("All");
-  const [activeIndex, setActiveIndex] = useState<number | null>(null);
-  const filteredImages = useMemo(() => filterGalleryImages(galleryImages, activeCategory), [activeCategory]);
-  const activeImage = activeIndex === null ? null : filteredImages[activeIndex];
-
-  const moveLightbox = (direction: -1 | 1) => {
-    setActiveIndex((current) => {
-      if (current === null) return current;
-      return (current + direction + filteredImages.length) % filteredImages.length;
-    });
-  };
+  const [activeCategory, setActiveCategory] = useState<ProjectCategory>("All");
+  const [activeProject, setActiveProject] = useState<GalleryProject | null>(null);
+  const filteredProjects = useMemo(() => filterGalleryProjects(galleryProjects, activeCategory), [activeCategory]);
 
   return (
     <section id="work" className="bg-surface px-4 py-20 md:px-8 md:py-28" aria-labelledby="work-title">
       <div className="mx-auto max-w-7xl">
         <div className="mb-10 flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
           <div>
-            <p className="mb-3 font-mono text-xs uppercase tracking-[0.28em] text-accent">Selected frames</p>
+            <p className="mb-3 font-mono text-xs uppercase tracking-[0.28em] text-accent">Project archive</p>
             <h2 id="work-title" className="font-display text-4xl font-black uppercase leading-none md:text-6xl">
               Machines in motion
             </h2>
           </div>
-          <div className="flex flex-wrap gap-2" aria-label="Gallery filters">
+          <div className="flex flex-wrap gap-2" aria-label="Project filters">
             {categories.map((category) => (
               <button
                 key={category}
@@ -47,25 +86,32 @@ export function PortfolioGallery() {
           </div>
         </div>
 
-        <motion.div layout className="grid gap-3 md:grid-cols-2 lg:grid-cols-3">
+        <motion.div layout className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
           <AnimatePresence mode="popLayout">
-            {filteredImages.map((image, index) => (
+            {filteredProjects.map((project, index) => (
               <motion.button
                 layout
-                key={image.id}
-                onClick={() => setActiveIndex(index)}
-                className="group relative aspect-[4/5] overflow-hidden bg-card text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring md:aspect-[5/6]"
+                key={project.id}
+                onClick={() => setActiveProject(project)}
+                className="group bg-card text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
                 initial={{ opacity: 0, y: 22 }}
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, scale: 0.98 }}
                 transition={{ duration: 0.38, delay: index * 0.04 }}
               >
-                <img src={image.imageUrl} alt={image.title} className="size-full object-cover grayscale transition duration-700 group-hover:scale-105 group-hover:grayscale-0" loading="lazy" />
-                <div className="absolute inset-0 bg-card-overlay opacity-0 transition-opacity duration-300 group-hover:opacity-100" />
-                <div className="absolute inset-x-0 bottom-0 translate-y-4 p-4 opacity-0 transition-all duration-300 group-hover:translate-y-0 group-hover:opacity-100">
-                  <p className="font-display text-2xl font-black uppercase text-foreground">{image.title}</p>
-                  <p className="mt-2 font-mono text-xs uppercase tracking-[0.12em] text-muted-foreground">{image.spec}</p>
-                  <p className="mt-1 font-mono text-xs uppercase tracking-[0.12em] text-accent">{image.location}</p>
+                <div className="relative aspect-[4/5] overflow-hidden md:aspect-[5/6]">
+                  <img src={project.coverImage} alt={`${project.title} cover`} className="size-full object-cover grayscale transition duration-700 motion-safe:[@media(hover:hover)]:group-hover:scale-105 motion-safe:[@media(hover:hover)]:group-hover:grayscale-0" loading="lazy" sizes="(min-width: 1024px) 33vw, (min-width: 768px) 50vw, 100vw" />
+                  <div className="absolute inset-0 hidden bg-card-overlay opacity-0 transition-opacity duration-300 [@media(hover:hover)]:block [@media(hover:hover)]:group-hover:opacity-100" />
+                  <div className="absolute inset-x-0 bottom-0 hidden translate-y-4 p-4 opacity-0 transition-all duration-300 [@media(hover:hover)]:block [@media(hover:hover)]:group-hover:translate-y-0 [@media(hover:hover)]:group-hover:opacity-100">
+                    <p className="font-display text-2xl font-black uppercase text-foreground">{project.title}</p>
+                    <p className="mt-2 font-mono text-xs uppercase tracking-[0.12em] text-muted-foreground">{project.spec}</p>
+                    <p className="mt-1 font-mono text-xs uppercase tracking-[0.12em] text-accent">{project.category} / {project.images.length} frames</p>
+                  </div>
+                </div>
+                <div className="px-3 py-4 [@media(hover:hover)]:md:hidden">
+                  <p className="font-display text-2xl font-black uppercase leading-none text-foreground">{project.title}</p>
+                  <p className="mt-3 font-mono text-[0.68rem] uppercase tracking-[0.14em] text-muted-foreground">{project.spec}</p>
+                  <p className="mt-1 font-mono text-[0.68rem] uppercase tracking-[0.14em] text-muted-foreground">{project.category} / {project.location} / {project.images.length} frames</p>
                 </div>
               </motion.button>
             ))}
@@ -74,40 +120,7 @@ export function PortfolioGallery() {
       </div>
 
       <AnimatePresence>
-        {activeImage && (
-          <motion.div
-            className="fixed inset-0 z-50 grid place-items-center bg-background/95 p-4 backdrop-blur-xl"
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            onPanEnd={(_, info) => {
-              if (info.offset.x > 80) moveLightbox(-1);
-              if (info.offset.x < -80) moveLightbox(1);
-            }}
-          >
-            <button aria-label="Close lightbox" onClick={() => setActiveIndex(null)} className="absolute right-4 top-4 grid size-11 place-items-center border border-border bg-secondary text-foreground hover:text-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">
-              <X className="size-5" />
-            </button>
-            <button aria-label="Previous image" onClick={() => moveLightbox(-1)} className="absolute left-4 top-1/2 hidden size-11 -translate-y-1/2 place-items-center border border-border bg-secondary text-foreground hover:text-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring md:grid">
-              <ChevronLeft className="size-5" />
-            </button>
-            <motion.img
-              key={activeImage.id}
-              src={activeImage.imageUrl}
-              alt={activeImage.title}
-              className="max-h-[78svh] w-full max-w-5xl object-contain grayscale"
-              initial={{ opacity: 0, scale: 0.98 }}
-              animate={{ opacity: 1, scale: 1 }}
-              exit={{ opacity: 0, scale: 0.98 }}
-            />
-            <button aria-label="Next image" onClick={() => moveLightbox(1)} className="absolute right-4 top-1/2 hidden size-11 -translate-y-1/2 place-items-center border border-border bg-secondary text-foreground hover:text-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring md:grid">
-              <ChevronRight className="size-5" />
-            </button>
-            <div className="mt-4 w-full max-w-5xl font-mono text-xs uppercase tracking-[0.14em] text-muted-foreground">
-              <span className="text-foreground">{activeImage.title}</span> / {activeImage.spec} / Swipe to navigate
-            </div>
-          </motion.div>
-        )}
+        {activeProject && <ProjectView project={activeProject} onClose={() => setActiveProject(null)} />}
       </AnimatePresence>
     </section>
   );
