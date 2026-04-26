@@ -33,10 +33,14 @@ const Index = () => {
         <PortfolioGallery />
         <PortfolioPricing />
       </main>
-      <footer className="border-t border-border bg-background px-4 py-8 font-mono text-xs uppercase tracking-[0.18em] text-muted-foreground md:px-8">
-        <div className="mx-auto flex max-w-7xl flex-col gap-2 md:flex-row md:items-center md:justify-between">
-          <span>© 2026 Kane Voss Studio</span>
-          <span className="text-accent">Built for velocity</span>
+      <footer className="border-t border-border bg-background px-4 py-8 font-mono text-[12px] text-muted-foreground md:px-8">
+        <div className="mx-auto flex max-w-7xl justify-center md:justify-end">
+          <span>
+            Design &amp; Dev: {" "}
+            <a href="https://bbvs.site/" target="_blank" rel="noreferrer" className="transition-colors hover:text-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">
+              bbvs.site
+            </a>
+          </span>
         </div>
       </footer>
     </div>
