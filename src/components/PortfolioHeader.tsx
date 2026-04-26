@@ -3,7 +3,6 @@ import { Instagram } from "lucide-react";
 const navItems = [
   { href: "#work", label: "Work" },
   { href: "#pricing", label: "Pricing" },
-  { href: "/admin", label: "Admin" },
 ];
 
 export function PortfolioHeader() {
