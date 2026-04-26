@@ -47,6 +47,9 @@ export default {
           DEFAULT: "hsl(var(--card))",
           foreground: "hsl(var(--card-foreground))",
         },
+        surface: "hsl(var(--surface))",
+        glass: "hsl(var(--glass))",
+        "glass-border": "hsl(var(--glass-border))",
         sidebar: {
           DEFAULT: "hsl(var(--sidebar-background))",
           foreground: "hsl(var(--sidebar-foreground))",
@@ -57,6 +60,15 @@ export default {
           border: "hsl(var(--sidebar-border))",
           ring: "hsl(var(--sidebar-ring))",
         },
+      },
+      backgroundImage: {
+        hero: "url(https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=2200&q=90)",
+        "hero-scrim": "var(--hero-scrim)",
+        "card-overlay": "var(--card-overlay)",
+      },
+      fontFamily: {
+        display: ["Arial Black", "Inter", "ui-sans-serif", "system-ui"],
+        mono: ["JetBrains Mono", "SFMono-Regular", "Consolas", "monospace"],
       },
       borderRadius: {
         lg: "var(--radius)",
@@ -80,10 +92,15 @@ export default {
             height: "0",
           },
         },
+        "subtle-pulse": {
+          "0%, 100%": { opacity: "1" },
+          "50%": { opacity: "0.62" },
+        },
       },
       animation: {
         "accordion-down": "accordion-down 0.2s ease-out",
         "accordion-up": "accordion-up 0.2s ease-out",
+        "subtle-pulse": "subtle-pulse 3s ease-in-out infinite",
       },
     },
   },
