@@ -67,7 +67,7 @@ export default {
         "card-overlay": "var(--card-overlay)",
       },
       fontFamily: {
-        display: ["Arial Black", "Inter", "ui-sans-serif", "system-ui"],
+        display: ["Inter Tight", "Inter", "ui-sans-serif", "system-ui"],
         mono: ["JetBrains Mono", "SFMono-Regular", "Consolas", "monospace"],
       },
       borderRadius: {
