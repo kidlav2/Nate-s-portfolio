@@ -57,19 +57,6 @@ export const galleryProjects: GalleryProject[] = [
       { id: "heritage-03", imageUrl: "https://images.unsplash.com/photo-1525609004556-c46c7d6cf023?auto=format&fit=crop&w=1400&q=84", alt: "Automotive detail study in studio light", spec: "1/500 · f/2.8 · ISO 640" },
     ],
   },
-  {
-    id: "scrambler-dust-run",
-    title: "Scrambler Dust Run",
-    category: "Moto",
-    coverImage: "https://images.unsplash.com/photo-1449426468159-d96dbf08f19f?auto=format&fit=crop&w=1200&q=82",
-    spec: "1/1600 · f/3.5 · ISO 200",
-    location: "Desert Test Road",
-    images: [
-      { id: "scrambler-01", imageUrl: "https://images.unsplash.com/photo-1449426468159-d96dbf08f19f?auto=format&fit=crop&w=1400&q=84", alt: "Scrambler motorcycle on a dusty test road", spec: "1/1600 · f/3.5 · ISO 200" },
-      { id: "scrambler-02", imageUrl: "https://images.unsplash.com/photo-1558980664-769d59546b3d?auto=format&fit=crop&w=1400&q=84", alt: "Motorcycle in motion with rider silhouette", spec: "1/800 · f/4 · ISO 320" },
-      { id: "scrambler-03", imageUrl: "https://images.unsplash.com/photo-1558981285-6f0c94958bb6?auto=format&fit=crop&w=1400&q=84", alt: "Motorcycle cockpit and tank detail", spec: "1/400 · f/2.8 · ISO 500" },
-    ],
-  },
 ];
 
 export const filterGalleryProjects = (projects: GalleryProject[], category: ProjectCategory) => {

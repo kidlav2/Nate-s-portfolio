@@ -1,10 +1,12 @@
 import { useEffect } from "react";
 import Lenis from "lenis";
 import { motion, useScroll, useSpring } from "framer-motion";
+import { Instagram, Mail, MapPin } from "lucide-react";
 import { PortfolioGallery } from "@/components/PortfolioGallery";
 import { PortfolioHeader } from "@/components/PortfolioHeader";
 import { PortfolioHero } from "@/components/PortfolioHero";
 import { PortfolioPricing } from "@/components/PortfolioPricing";
+import { PortfolioProcess } from "@/components/PortfolioProcess";
 
 const Index = () => {
   const { scrollYProgress } = useScroll();
@@ -24,6 +26,8 @@ const Index = () => {
     };
   }, []);
 
+  const year = new Date().getFullYear();
+
   return (
     <div className="min-h-screen bg-background text-foreground">
       <motion.div className="fixed left-0 right-0 top-0 z-50 h-1 origin-left bg-accent" style={{ scaleX }} />
@@ -31,16 +35,53 @@ const Index = () => {
       <main>
         <PortfolioHero />
         <PortfolioGallery />
+        <PortfolioProcess />
         <PortfolioPricing />
       </main>
-      <footer className="border-t border-border bg-background px-4 py-8 font-mono text-[12px] text-muted-foreground md:px-8">
-        <div className="mx-auto flex max-w-7xl justify-center md:justify-end">
-          <span>
-            Design &amp; Dev: {" "}
-            <a href="https://bbvs.site/" target="_blank" rel="noreferrer" className="transition-colors hover:text-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">
-              bbvs.site
-            </a>
-          </span>
+      <footer className="border-t border-border bg-surface" aria-labelledby="footer-title">
+        <div className="mx-auto max-w-7xl px-4 py-16 md:px-8 md:py-20">
+          <div className="grid gap-12 md:grid-cols-12">
+            <div className="md:col-span-5">
+              <p className="font-mono text-[0.65rem] uppercase tracking-[0.28em] text-accent">Let&apos;s build the next frame</p>
+              <h2 id="footer-title" className="mt-4 font-display text-4xl font-black uppercase leading-[0.9] md:text-5xl">
+                Got a machine<br />worth shooting?
+              </h2>
+              <a
+                href="https://instagram.com"
+                className="mt-8 inline-flex items-center gap-3 border border-accent bg-accent px-5 py-3 font-mono text-xs font-bold uppercase tracking-[0.18em] text-accent-foreground transition-colors hover:bg-transparent hover:text-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+              >
+                <Instagram className="size-4" /> Start a project
+              </a>
+            </div>
+
+            <div className="md:col-span-3">
+              <p className="font-mono text-[0.65rem] uppercase tracking-[0.22em] text-muted-foreground">Navigate</p>
+              <ul className="mt-4 space-y-3 font-mono text-xs uppercase tracking-[0.14em]">
+                <li><a href="#work" className="transition-colors hover:text-accent">Work</a></li>
+                <li><a href="#process" className="transition-colors hover:text-accent">Process</a></li>
+                <li><a href="#pricing" className="transition-colors hover:text-accent">Pricing</a></li>
+              </ul>
+            </div>
+
+            <div className="md:col-span-4">
+              <p className="font-mono text-[0.65rem] uppercase tracking-[0.22em] text-muted-foreground">Contact</p>
+              <ul className="mt-4 space-y-3 font-mono text-xs uppercase tracking-[0.14em] text-muted-foreground">
+                <li className="flex items-center gap-3"><Mail className="size-4 text-accent" aria-hidden /> studio@kanevoss.com</li>
+                <li className="flex items-center gap-3"><Instagram className="size-4 text-accent" aria-hidden /> @kanevoss</li>
+                <li className="flex items-center gap-3"><MapPin className="size-4 text-accent" aria-hidden /> Worldwide / Based in LA</li>
+              </ul>
+            </div>
+          </div>
+
+          <div className="mt-14 flex flex-col gap-4 border-t border-border pt-6 font-mono text-[12px] text-muted-foreground md:flex-row md:items-center md:justify-between">
+            <span className="uppercase tracking-[0.18em]">© {year} Kane Voss — All frames reserved</span>
+            <span>
+              Design &amp; Dev: {" "}
+              <a href="https://bbvs.site/" target="_blank" rel="noreferrer" className="transition-colors hover:text-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">
+                bbvs.site
+              </a>
+            </span>
+          </div>
         </div>
       </footer>
     </div>
