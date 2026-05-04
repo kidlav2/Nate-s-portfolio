@@ -2,6 +2,7 @@ import { Instagram } from "lucide-react";
 
 const navItems = [
   { href: "#work", label: "Work" },
+  { href: "#process", label: "Process" },
   { href: "#pricing", label: "Pricing" },
 ];
 
