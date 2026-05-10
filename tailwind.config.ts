@@ -62,7 +62,7 @@ export default {
         },
       },
       backgroundImage: {
-        hero: "url(https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=2200&q=90)",
+        hero: "url('/photos/hero image.png')",
         "hero-scrim": "var(--hero-scrim)",
         "card-overlay": "var(--card-overlay)",
       },

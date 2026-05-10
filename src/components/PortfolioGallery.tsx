@@ -1,5 +1,6 @@
-import { useMemo, useState } from "react";
+import { useMemo, useRef, useEffect, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
+import Lenis from "lenis";
 import { X } from "lucide-react";
 import { type GalleryProject, type ProjectCategory, filterGalleryProjects, galleryProjects } from "@/lib/gallery";
 import { cn } from "@/lib/utils";
@@ -12,13 +13,30 @@ const albumImageVariants = {
 };
 
 function ProjectView({ project, onClose }: { project: GalleryProject; onClose: () => void }) {
+  const wrapperRef = useRef<HTMLDivElement>(null);
+  const contentRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const wrapper = wrapperRef.current;
+    const content = contentRef.current;
+    if (!wrapper || !content) return;
+    const lenis = new Lenis({ wrapper, content, lerp: 0.08, smoothWheel: true });
+    let frame: number;
+    const raf = (time: number) => { lenis.raf(time); frame = requestAnimationFrame(raf); };
+    frame = requestAnimationFrame(raf);
+    return () => { cancelAnimationFrame(frame); lenis.destroy(); };
+  }, []);
+
   return (
     <motion.div
+      ref={wrapperRef}
       className="fixed inset-0 z-50 overflow-y-auto bg-background"
+      data-lenis-prevent
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
       exit={{ opacity: 0 }}
     >
+      <div ref={contentRef}>
       <div className="sticky top-0 z-10 border-b border-border bg-background/95 px-4 py-4 backdrop-blur-xl md:px-8">
         <div className="mx-auto flex max-w-7xl items-start justify-between gap-4">
           <div>
@@ -42,12 +60,13 @@ function ProjectView({ project, onClose }: { project: GalleryProject; onClose: (
             animate="visible"
             className="bg-card"
           >
-            <img src={image.imageUrl} alt={image.alt} className="aspect-[4/5] w-full object-cover grayscale md:aspect-[3/4]" loading={index === 0 ? "eager" : "lazy"} sizes="(min-width: 768px) 50vw, 100vw" />
+            <img src={image.imageUrl} alt={image.alt} className="aspect-[4/5] w-full object-cover md:aspect-[3/4]" loading={index === 0 ? "eager" : "lazy"} sizes="(min-width: 768px) 50vw, 100vw" />
             <figcaption className="px-3 py-3 font-mono text-[0.68rem] uppercase tracking-[0.14em] text-muted-foreground">
               {String(index + 1).padStart(2, "0")} / {image.spec}
             </figcaption>
           </motion.figure>
         ))}
+      </div>
       </div>
     </motion.div>
   );
@@ -63,10 +82,23 @@ export function PortfolioGallery() {
       <div className="mx-auto max-w-7xl">
         <div className="mb-10 flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
           <div>
-            <p className="mb-3 font-mono text-xs uppercase tracking-[0.28em] text-accent">Project archive</p>
-            <h2 id="work-title" className="font-display text-4xl font-black uppercase leading-none md:text-6xl">
+            <motion.p
+              className="mb-3 font-mono text-xs uppercase tracking-[0.28em] text-accent"
+              initial={{ opacity: 0, y: 14 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, margin: "-60px" }}
+              transition={{ duration: 0.5 }}
+            >Project archive</motion.p>
+            <motion.h2
+              id="work-title"
+              className="font-display text-4xl font-black uppercase leading-none md:text-6xl"
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, margin: "-60px" }}
+              transition={{ duration: 0.6, delay: 0.08 }}
+            >
               Machines in motion
-            </h2>
+            </motion.h2>
           </div>
           <div className="flex flex-wrap gap-2" aria-label="Project filters">
             {categories.map((category) => (
@@ -86,7 +118,7 @@ export function PortfolioGallery() {
           </div>
         </div>
 
-        <motion.div layout className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+        <motion.div layout className="grid gap-4 md:gap-6 lg:gap-10 md:grid-cols-2 max-w-3xl mx-auto">
           <AnimatePresence mode="popLayout">
             {filteredProjects.map((project, index) => (
               <motion.button
@@ -100,18 +132,20 @@ export function PortfolioGallery() {
                 transition={{ duration: 0.38, delay: index * 0.04 }}
               >
                 <div className="relative aspect-[4/5] overflow-hidden md:aspect-[5/6]">
-                  <img src={project.coverImage} alt={`${project.title} cover`} className="size-full object-cover grayscale transition duration-700 motion-safe:[@media(hover:hover)]:group-hover:scale-105 motion-safe:[@media(hover:hover)]:group-hover:grayscale-0" loading="lazy" sizes="(min-width: 1024px) 33vw, (min-width: 768px) 50vw, 100vw" />
+                  <img src={project.coverImage} alt={`${project.title} cover`} className="size-full object-cover transition duration-700 [@media(hover:hover)]:grayscale motion-safe:[@media(hover:hover)]:group-hover:scale-105 [@media(hover:hover)]:group-hover:grayscale-0" loading="lazy" sizes="(min-width: 1024px) 33vw, (min-width: 768px) 50vw, 100vw" />
                   <div className="absolute inset-0 hidden bg-card-overlay opacity-0 transition-opacity duration-300 [@media(hover:hover)]:block [@media(hover:hover)]:group-hover:opacity-100" />
                   <div className="absolute inset-x-0 bottom-0 hidden translate-y-4 p-4 opacity-0 transition-all duration-300 [@media(hover:hover)]:block [@media(hover:hover)]:group-hover:translate-y-0 [@media(hover:hover)]:group-hover:opacity-100">
                     <p className="font-display text-2xl font-black uppercase text-foreground">{project.title}</p>
                     <p className="mt-2 font-mono text-xs uppercase tracking-[0.12em] text-muted-foreground">{project.spec}</p>
                     <p className="mt-1 font-mono text-xs uppercase tracking-[0.12em] text-accent">{project.category} / {project.images.length} frames</p>
+                    <p className="mt-3 font-mono text-xs uppercase tracking-[0.16em] text-accent/80">Click to view →</p>
                   </div>
                 </div>
                 <div className="px-3 py-4 [@media(hover:hover)]:md:hidden">
                   <p className="font-display text-2xl font-black uppercase leading-none text-foreground">{project.title}</p>
                   <p className="mt-3 font-mono text-[0.68rem] uppercase tracking-[0.14em] text-muted-foreground">{project.spec}</p>
                   <p className="mt-1 font-mono text-[0.68rem] uppercase tracking-[0.14em] text-muted-foreground">{project.category} / {project.location} / {project.images.length} frames</p>
+                  <p className="mt-3 font-mono text-[0.68rem] uppercase tracking-[0.16em] text-accent">Tap to view →</p>
                 </div>
               </motion.button>
             ))}

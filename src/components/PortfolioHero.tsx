@@ -7,12 +7,14 @@ export function PortfolioHero() {
   return (
     <section className="relative min-h-[100svh] overflow-hidden bg-background" aria-labelledby="hero-title">
       <motion.div
-        className="absolute inset-0 bg-hero bg-cover bg-center grayscale"
+        className="absolute inset-0"
         style={{ scale }}
-        initial={{ scale: 1.08 }}
-        animate={{ scale: 1 }}
-        transition={{ duration: 5, ease: "easeOut" }}
-      />
+        initial={{ opacity: 0 }}
+        animate={{ opacity: 1 }}
+        transition={{ duration: 1.2, ease: "easeOut" }}
+      >
+        <div className="absolute inset-0 bg-hero bg-cover grayscale [background-position:48%_30px] md:[background-position:0%_20px]" />
+      </motion.div>
       <div className="absolute inset-0 bg-hero-scrim" />
       <div className="relative z-10 flex min-h-[100svh] items-end px-4 pb-16 pt-28 md:px-8 lg:pb-20">
         <div className="mx-auto w-full max-w-7xl">
@@ -22,7 +24,7 @@ export function PortfolioHero() {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6 }}
           >
-            Automotive / Motorcycle Specialist
+            Automotive / Motorcycle Photographer
           </motion.p>
           <motion.h1
             id="hero-title"
@@ -31,7 +33,7 @@ export function PortfolioHero() {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, delay: 0.12 }}
           >
-            Kane<br />Voss
+            Nate<br />Chan
           </motion.h1>
           <motion.div
             className="mt-8 grid gap-3 border-l-2 border-accent pl-4 font-mono text-xs uppercase tracking-[0.16em] text-muted-foreground md:max-w-xl md:grid-cols-3"

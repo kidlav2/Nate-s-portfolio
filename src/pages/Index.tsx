@@ -42,16 +42,33 @@ const Index = () => {
         <div className="mx-auto max-w-7xl px-4 py-16 md:px-8 md:py-20">
           <div className="grid gap-12 md:grid-cols-12">
             <div className="md:col-span-5">
-              <p className="font-mono text-[0.65rem] uppercase tracking-[0.28em] text-accent">Let&apos;s build the next frame</p>
-              <h2 id="footer-title" className="mt-4 font-display text-4xl font-black uppercase leading-[0.9] md:text-5xl">
+              <motion.p
+                className="font-mono text-[0.65rem] uppercase tracking-[0.28em] text-accent"
+                initial={{ opacity: 0, y: 14 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, margin: "-60px" }}
+                transition={{ duration: 0.5 }}
+              >Let&apos;s build the next frame</motion.p>
+              <motion.h2
+                id="footer-title"
+                className="mt-4 font-display text-4xl font-black uppercase leading-[0.9] md:text-5xl"
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, margin: "-60px" }}
+                transition={{ duration: 0.6, delay: 0.08 }}
+              >
                 Got a machine<br />worth shooting?
-              </h2>
-              <a
-                href="https://instagram.com"
+              </motion.h2>
+              <motion.a
+                href="https://instagram.com/nate.flicksss"
                 className="mt-8 inline-flex items-center gap-3 border border-accent bg-accent px-5 py-3 font-mono text-xs font-bold uppercase tracking-[0.18em] text-accent-foreground transition-colors hover:bg-transparent hover:text-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                initial={{ opacity: 0, y: 14 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, margin: "-60px" }}
+                transition={{ duration: 0.5, delay: 0.18 }}
               >
                 <Instagram className="size-4" /> Start a project
-              </a>
+              </motion.a>
             </div>
 
             <div className="md:col-span-3">
@@ -66,15 +83,15 @@ const Index = () => {
             <div className="md:col-span-4">
               <p className="font-mono text-[0.65rem] uppercase tracking-[0.22em] text-muted-foreground">Contact</p>
               <ul className="mt-4 space-y-3 font-mono text-xs uppercase tracking-[0.14em] text-muted-foreground">
-                <li className="flex items-center gap-3"><Mail className="size-4 text-accent" aria-hidden /> studio@kanevoss.com</li>
-                <li className="flex items-center gap-3"><Instagram className="size-4 text-accent" aria-hidden /> @kanevoss</li>
-                <li className="flex items-center gap-3"><MapPin className="size-4 text-accent" aria-hidden /> Worldwide / Based in LA</li>
+                <li className="flex items-center gap-3"><Mail className="size-4 text-accent" aria-hidden /><a href="mailto:nathaniel.chan1005@gmail.com" className="transition-colors hover:text-accent">nathaniel.chan1005@gmail.com</a></li>
+                <li className="flex items-center gap-3"><Instagram className="size-4 text-accent" aria-hidden /><a href="https://instagram.com/nate.flicksss" target="_blank" rel="noreferrer" className="transition-colors hover:text-accent">@nate.flicksss</a></li>
+                <li className="flex items-center gap-3"><MapPin className="size-4 text-accent" aria-hidden /> Vancouver, BC</li>
               </ul>
             </div>
           </div>
 
-          <div className="mt-14 flex flex-col gap-4 border-t border-border pt-6 font-mono text-[12px] text-muted-foreground md:flex-row md:items-center md:justify-between">
-            <span className="uppercase tracking-[0.18em]">© {year} Kane Voss — All frames reserved</span>
+          <div className="mt-14 flex flex-col gap-4 border-t border-border pt-6 font-mono text-[12px] text-muted-foreground md:flex-row md:items-center md:justify-between text-center md:text-left">
+            <span className="uppercase tracking-[0.18em]">© {year} Nate Chan — All frames reserved</span>
             <span>
               Design &amp; Dev: {" "}
               <a href="https://bbvs.site/" target="_blank" rel="noreferrer" className="transition-colors hover:text-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">
